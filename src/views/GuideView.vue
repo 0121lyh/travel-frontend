@@ -74,7 +74,7 @@ function getPlaceholder(type) {
 
 async function fetchGuides() {
   try {
-    const response = await fetch("https://travel-project-production-7dc9.up.railway.app/api/guides");
+    const response = await fetch("https://travel-project-production-a229.up.railway.app/api/guides");
     const data = await response.json();
     guides.value = data;
   } catch (error) {
@@ -103,7 +103,7 @@ async function saveGuide() {
   }
   
   try {
-    const response = await fetch("https://travel-project-production-7dc9.up.railway.app/api/guides", {
+    const response = await fetch("https://travel-project-production-a229.up.railway.app/api/guides", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ items: validItems })
@@ -121,7 +121,7 @@ async function deleteGuide(id) {
   if (!confirm("确定删除这条攻略吗？")) return;
   
   try {
-    await fetch(`https://travel-project-production-7dc9.up.railway.app/api/guides/${id}`, {
+    await fetch(`https://travel-project-production-a229.up.railway.app/api/guides/${id}`, {
       method: "DELETE"
     });
     guides.value = guides.value.filter(g => g.id !== id);

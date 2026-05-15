@@ -49,7 +49,7 @@ const newAttraction = ref({ name: '', city: '', booking_time: '' });
 
 async function fetchAttractions() {
   try {
-    const response = await fetch("https://travel-project-production-7dc9.up.railway.app/api/attractions");
+    const response = await fetch("https://travel-project-production-a229.up.railway.app/api/attractions");
     const data = await response.json();
     attractions.value = data;
   } catch (error) {
@@ -63,7 +63,7 @@ async function addAttraction() {
     return;
   }
   try {
-    const response = await fetch("https://travel-project-production-7dc9.up.railway.app/api/attractions", {
+    const response = await fetch("https://travel-project-production-a229.up.railway.app/api/attractions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newAttraction.value),
@@ -80,7 +80,7 @@ async function addAttraction() {
 async function deleteAttraction(id) {
   if (!confirm("确定删除这个景点吗？")) return;
   try {
-    await fetch(`https://travel-project-production-7dc9.up.railway.app/api/attractions/${id}`, {
+    await fetch(`https://travel-project-production-a229.up.railway.app/api/attractions/${id}`, {
       method: "DELETE",
     });
     attractions.value = attractions.value.filter(item => item.id !== id);
