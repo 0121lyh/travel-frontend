@@ -50,7 +50,7 @@ const newFood = ref({ city: "", name: "", map_url: "" });
 
 async function fetchFoods() {
   try {
-    const response = await fetch("http://localhost:3000/api/foods");
+    const response = await fetch("https://travel-frontend-production-9d8c.up.railway.app/api/foods");
     const data = await response.json();
     foods.value = data;
   } catch (error) {
@@ -68,7 +68,7 @@ async function addFood() {
     return;
   }
   try {
-    const response = await fetch("http://localhost:3000/api/foods", {
+    const response = await fetch("https://travel-frontend-production-9d8c.up.railway.app/api/foods", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newFood.value),

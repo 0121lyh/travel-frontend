@@ -78,7 +78,7 @@ const newTip = ref({ spot: "", content: "" });
 
 async function fetchTips() {
   try {
-    const response = await fetch("http://localhost:3000/api/phtips");
+    const response = await fetch("https://travel-frontend-production-9d8c.up.railway.app/api/phtips");
     const data = await response.json();
     phtips.value = data;
   } catch (error) {
@@ -92,7 +92,7 @@ async function addTip() {
     return;
   }
   try {
-    const response = await fetch("http://localhost:3000/api/phtips", {
+    const response = await fetch("https://travel-frontend-production-9d8c.up.railway.app/api/phtips", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newTip.value),
@@ -109,7 +109,7 @@ async function addTip() {
 async function deleteTip(id) {
   if (!confirm("确定删除这条技巧吗？")) return;
   try {
-    await fetch(`http://localhost:3000/api/phtips/${id}`, {
+    await fetch(`https://travel-frontend-production-9d8c.up.railway.app/api/phtips/${id}`, {
       method: "DELETE",
     });
     phtips.value = phtips.value.filter(tip => tip.id !== id);

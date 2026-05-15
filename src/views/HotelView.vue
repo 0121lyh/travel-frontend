@@ -56,7 +56,7 @@ const newItem = ref({ item_type: 'flight', description: '', url: '' });
 
 async function fetchItems() {
   try {
-    const response = await fetch("http://localhost:3000/api/flights-hotels");
+    const response = await fetch("https://travel-frontend-production-9d8c.up.railway.app/api/flights-hotels");
     const data = await response.json();
     items.value = data;
   } catch (error) {
@@ -70,7 +70,7 @@ async function addItem() {
     return;
   }
   try {
-    const response = await fetch("http://localhost:3000/api/flights-hotels", {
+    const response = await fetch("https://travel-frontend-production-9d8c.up.railway.app/api/flights-hotels", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newItem.value),
@@ -87,7 +87,7 @@ async function addItem() {
 async function deleteItem(id) {
   if (!confirm("确定删除吗？")) return;
   try {
-    await fetch(`http://localhost:3000/api/flights-hotels/${id}`, {
+    await fetch(`https://travel-frontend-production-9d8c.up.railway.app/api/flights-hotels/${id}`, {
       method: "DELETE",
     });
     items.value = items.value.filter(item => item.id !== id);

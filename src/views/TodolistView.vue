@@ -37,7 +37,7 @@ const newTodo = ref("");
 
 async function fetchTodos() {
   try {
-    const response = await fetch("http://localhost:3000/api/todos");
+    const response = await fetch("https://travel-frontend-production-9d8c.up.railway.app/api/todos");
     const data = await response.json();
     todoItems.value = data;
   } catch (error) {
@@ -48,7 +48,7 @@ async function fetchTodos() {
 async function addTodo() {
   if (!newTodo.value.trim()) return;
   try {
-    const response = await fetch("http://localhost:3000/api/todos", {
+    const response = await fetch("https://travel-frontend-production-9d8c.up.railway.app/api/todos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: newTodo.value }),
@@ -63,7 +63,7 @@ async function addTodo() {
 
 async function deleteTodo(id) {
   try {
-    await fetch(`http://localhost:3000/api/todos/${id}`, {
+    await fetch(`https://travel-frontend-production-9d8c.up.railway.app/api/todos/${id}`, {
       method: "DELETE",
     });
     todoItems.value = todoItems.value.filter((item) => item.id !== id);
@@ -78,14 +78,14 @@ async function finish(id, type) {
   
   if (type === 'liu') {
     item.liu_status = item.liu_status ? 0 : 1;
-    await fetch(`http://localhost:3000/api/todos/${id}`, {
+    await fetch(`https://travel-frontend-production-9d8c.up.railway.app/api/todos/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ liu_status: item.liu_status }),
     });
   } else {
     item.wu_status = item.wu_status ? 0 : 1;
-    await fetch(`http://localhost:3000/api/todos/${id}`, {
+    await fetch(`https://travel-frontend-production-9d8c.up.railway.app/api/todos/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ wu_status: item.wu_status }),
